@@ -18,7 +18,7 @@ All experimental measurements were supplied by the author. The paper, figures, s
 
 ## Main findings
 
-Count lowers 3B perplexity relative to Wanda-sp by 1.83%, 2.57%, and 3.98% at 20%, 30%, and 50% removal, respectively. Its task-mean advantage is present at 20% and 30% and reverses at 50%. On 0.5B, Count has worse perplexity and task mean than Wanda-sp at all three budgets. These results do not support a general superiority claim for Count.
+Count lowers 3B perplexity relative to Wanda-sp by 1.83%, 2.58%, and 3.98% at 20%, 30%, and 50% removal, respectively. Its task-mean advantage is present at 20% and 30% and reverses at 50%. On 0.5B, Count has worse perplexity and task mean than Wanda-sp at all three budgets. These results do not support a general superiority claim for Count.
 
 The FLAP adaptation has the best reported perplexity and task mean at all three 3B budgets. It changes both scoring and bias compensation, so this is not a scoring-only ablation. The 0.5B results are mixed across methods and metrics. There is one calibration seed/draw, and small task-mean differences are not established as statistically significant.
 
