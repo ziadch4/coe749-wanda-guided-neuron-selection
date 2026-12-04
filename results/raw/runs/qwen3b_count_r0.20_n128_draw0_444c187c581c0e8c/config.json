@@ -1,0 +1,20 @@
+{
+  "model_key": "qwen3b",
+  "revision": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b",
+  "seed": 0,
+  "selector": "count",
+  "r": 0.2,
+  "q": null,
+  "calib_draw": 0,
+  "calib_nsamples": 128,
+  "calib_seqlen": 2048,
+  "calib_mode": "dense",
+  "eval_split": "test",
+  "eval_seqlen": 2048,
+  "eval_max_windows": null,
+  "task_batch_size": 2,
+  "dtype": "float16",
+  "out_root": "/kaggle/working/wgns_out",
+  "notes": "",
+  "extra": {}
+}
