@@ -49,6 +49,8 @@ Choose a **new output directory outside the repository**:
 python tools/run_reproduction.py --output /tmp/coe749-new-run
 ```
 
+**Status:** only the `--check` mode of `run_reproduction.py` has been run so far, and it passes. The full GPU run path has not yet been executed end to end, so a first fresh run also tests this helper. A useful first comparison is the 0.5B dense perplexity, recorded as 13.070.
+
 The helper evaluates each model's dense reference and Count, Wanda-sp, row-normalized Wanda and FLAP at 20%, 30% and 50% MLP-width removal: 13 conditions per model, 26 in total. It uses the preserved FLAP notebook D.2a–D.2c definitions, including the tiny-model checks, instead of maintaining a second FLAP implementation.
 
 Only the original model pins and two formal calibration token tensors with their sampling records are imported from `artifacts/wgns_d1_20runs.zip`. Their metadata, tensor shapes, dtypes and token hashes are checked. The raw token inputs are deliberately imported into the current environment's calibration identity; historical activation norms, pruning plans, result journals and evaluation caches are **not** copied or renamed. Activation statistics, pruning plans and evaluations are recomputed, and new raw outputs are saved under the chosen directory. The helper never writes to the published results.
