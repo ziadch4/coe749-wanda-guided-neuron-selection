@@ -1,0 +1,12 @@
+{
+ "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+ "add_special_tokens": false,
+ "split": "test",
+ "seqlen": 2048,
+ "windows": 146,
+ "total_tokens_in_split": 299078,
+ "scored_tokens": 298862,
+ "mean_nll": 2.0832228577712733,
+ "ppl": 8.030307794294012,
+ "seconds": 258.6
+}
