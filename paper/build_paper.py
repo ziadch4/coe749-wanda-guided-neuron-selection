@@ -4,7 +4,7 @@ Requires pandas, matplotlib, python-docx, and pandoc. PDF is rendered from DOCX.
 No model evaluation is performed and no experimental measurement is synthesized.
 """
 from pathlib import Path
-import json, math, re, subprocess, copy
+import json, math, re, subprocess, copy, itertools
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
@@ -19,9 +19,27 @@ ROOT=Path(__file__).resolve().parents[1]; OUT=Path(__file__).resolve().parent
 D=pd.read_csv(ROOT/'results/COE749_results_26_runs.csv')
 L=pd.read_csv(ROOT/'results/lost_scores_all_plans.csv')
 O=pd.read_csv(ROOT/'results/selector_overlap.csv')
+SE=pd.read_csv(ROOT/'results/task_standard_errors.csv')
+SE=SE[SE.task=='seven_task_mean'].copy()
 methods=['count','wanda_sp','rownorm','flap_wifv']; names={'dense':'Dense','count':'Count','wanda_sp':'Wanda-sp','rownorm':'Row-norm','flap_wifv':'MLP-only FLAP'}
 models=['Qwen/Qwen2.5-0.5B','Qwen/Qwen2.5-3B']
 def row(model,sel,r): return D[(D.model==model)&(D.selector==sel)&(D.r==r)].iloc[0]
+def mean_se(model,sel,rate):
+ return float(SE[(SE.model==model)&(SE.selector==sel)&(SE.r==rate)].iloc[0].stderr)
+def comparison(model,a,b,rate):
+ x,y=row(model,a,rate),row(model,b,rate)
+ gap=100*float(x.task_mean-y.task_mean)
+ se=100*math.hypot(mean_se(model,a,rate),mean_se(model,b,rate))
+ return {'model':model,'r':rate,'method_a':a,'method_b':b,'difference_pp':gap,'unpaired_difference_se_pp':se,'absolute_gap_over_se':abs(gap)/se}
+comparisons=[comparison(model,a,b,rate) for model in models for rate in [.2,.3,.5] for a,b in itertools.combinations(methods,2)]
+count_wanda_uncertainty=[comparison(model,'count','wanda_sp',rate) for model in models for rate in [.2,.3,.5]]
+assert len(SE)==26 and len(comparisons)==36
+assert max(c['absolute_gap_over_se'] for c in comparisons)<2
+mean_se_range=[100*float(SE.stderr.min()),100*float(SE.stderr.max())]
+diff_se_range=[min(c['unpaired_difference_se_pp'] for c in comparisons),max(c['unpaired_difference_se_pp'] for c in comparisons)]
+largest_comparison=max(comparisons,key=lambda c:abs(c['difference_pp']))
+if largest_comparison['difference_pp']<0:
+ largest_comparison=comparison(largest_comparison['model'],largest_comparison['method_b'],largest_comparison['method_a'],largest_comparison['r'])
 def table(headers, rows):
  return '\n'.join(['| '+' | '.join(headers)+' |','|'+'|'.join(['---']*len(headers))+'|']+['| '+' | '.join(map(str,r))+' |' for r in rows])
 def main_table(model):
@@ -39,24 +57,31 @@ def tasks_table(model):
    v=row(model,m,rate); rows.append([names[m],f'{rate:.0%}']+[f'{v[k]*100:.2f}' for k in ['boolq','piqa','hellaswag','winogrande','arc_easy','arc_challenge','openbookqa','task_mean']])
  return table(['Method','r','BQ','PIQA','HS','WG','AE','AC','OBQA','Mean'],rows)
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.spines.top':False,'axes.spines.right':False,'axes.titlesize':11,'axes.labelsize':9,'savefig.dpi':220})
-fig,axs=plt.subplots(2,2,figsize=(7,4.4),sharex=True)
+fig,axs=plt.subplots(2,2,figsize=(7,4.2),sharex=True)
 for col,model in enumerate(models):
  rates=[.2,.3,.5]; cs=[row(model,'count',r) for r in rates]; ws=[row(model,'wanda_sp',r) for r in rates]
  a=[100*(c.ppl/w.ppl-1) for c,w in zip(cs,ws)]; b=[100*(c.task_mean-w.task_mean) for c,w in zip(cs,ws)]
  for ax,vals,color in [(axs[0,col],a,'#1c527b'),(axs[1,col],b,'#a04b2f')]:
-  ax.axhline(0,color='#727272',linewidth=.8); ax.plot([20,30,50],vals,'o-',color=color,lw=1.7)
+  ax.axhline(0,color='#727272',linewidth=.8)
+  if ax is axs[1,col]:
+   errors=[comparison(model,'count','wanda_sp',r)['unpaired_difference_se_pp'] for r in rates]
+   ax.errorbar([20,30,50],vals,yerr=errors,fmt='o-',color=color,lw=1.7,capsize=3,elinewidth=1)
+  else: ax.plot([20,30,50],vals,'o-',color=color,lw=1.7)
   ax.grid(axis='y',color='#dddddd',linewidth=.5); ax.set_xticks([20,30,50]); ax.margins(y=.35)
-  for x,y in zip([20,30,50],vals):ax.annotate(f'{y:+.2f}',(x,y),xytext=(0,7 if y>=0 else -13),textcoords='offset points',ha='center',fontsize=8)
+  for x,y in zip([20,30,50],vals):
+   offset=((-8,4) if x==50 else (8,4)) if ax is axs[1,col] else ((8,-13) if x==20 and y<0 else (0,7 if y>=0 else -13))
+   align=('right' if x==50 else 'left') if ax is axs[1,col] else ('left' if x==20 and y<0 else 'center')
+   ax.annotate(f'{y:+.2f}',(x,y),xytext=offset,textcoords='offset points',ha=align,fontsize=8)
  axs[0,col].set_title(model.split('/')[-1]);axs[1,col].set_xlabel('MLP-width removal (%)')
 axs[0,0].set_ylabel('Relative PPL difference (%)\nCount minus Wanda-sp');axs[1,0].set_ylabel('Task-mean difference (pp)\nCount minus Wanda-sp')
 fig.tight_layout(); fig.savefig(OUT/'figures/count_vs_wanda_sp.png',bbox_inches='tight');fig.savefig(OUT/'figures/count_vs_wanda_sp.pdf',bbox_inches='tight');plt.close(fig)
-fig,axs=plt.subplots(1,2,figsize=(7,2.65),sharey=True)
+fig,axs=plt.subplots(1,2,figsize=(7,2.7),sharey=True)
 for ax,model in zip(axs,models):
  for sel,color,marker,ls in [('count','#1c527b','o','-'),('wanda_sp','#a04b2f','s','--'),('rownorm','#58734b','^',':')]:
   g=L[(L.model==model)&(L.selector==sel)].groupby('r')['lost_top0.001'].mean()
   ax.plot(g.index*100,g.values*100,label=names[sel],color=color,marker=marker,linestyle=ls,lw=1.5)
  ax.set_title(model.split('/')[-1]);ax.set_xlabel('MLP-width removal (%)');ax.set_xticks([20,30,50]);ax.grid(axis='y',color='#dddddd',lw=.5)
-axs[0].set_ylabel('Original top-0.1% connections lost (%)\nUnweighted mean over layers')
+axs[0].set_ylabel('Top-0.1% connections lost (%)\nMean over layers',labelpad=7)
 axs[1].legend(frameon=False,fontsize=8,loc='upper left');fig.tight_layout();fig.savefig(OUT/'figures/lost_high_scores.png',bbox_inches='tight');fig.savefig(OUT/'figures/lost_high_scores.pdf',bbox_inches='tight');plt.close(fig)
 # Native DOCX reference styles; the final document is generated from Markdown.
 ref=Document(); sec=ref.sections[0];sec.page_width=Inches(8.5);sec.page_height=Inches(11)
@@ -75,6 +100,7 @@ for nm in ['Caption','Table Caption','Image Caption']:
 for border in ref.styles['Title'].element.xpath('./w:pPr/w:pBdr/w:bottom'):border.set(qn('w:val'),'nil')
 p=sec.footer.paragraphs[0];p.alignment=WD_ALIGN_PARAGRAPH.CENTER
 r=p.add_run();r.font.size=Pt(9);f=OxmlElement('w:fldSimple');f.set(qn('w:instr'),'PAGE');r._r.addnext(f)
+ref.core_properties.comments=''
 ref.save(OUT/'reference.docx')
 PB='\n\n```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n\n'
 pages=[]
@@ -86,7 +112,7 @@ COE749 Advanced Large Language Models, Fall 2026; Dr. Samer Saab Jr.
 
 ## Abstract {.unnumbered}
 
-When a fixed fraction of MLP neurons must be removed, does the frequency with which Wanda would prune their outgoing connections provide a useful selection rule? This study evaluates a Count rule against continuous Wanda-sp and row-normalized scores and reimplements FLAP's WIFV channel scoring with mean-output bias compensation for Qwen2.5. The experiment covers Qwen2.5-0.5B and Qwen2.5-3B, uniform 20%, 30%, and 50% MLP-width removal, and dense references: 26 conditions evaluated by WikiText-2 test perplexity and seven zero-shot tasks. All selectors use one fixed C4 calibration draw; attention remains dense and no fine-tuning is performed. At 50% removal, Count has 19.79% higher perplexity than Wanda-sp on 0.5B, but 3.98% lower perplexity on 3B. The corresponding task-mean differences are -0.17 and -0.09 percentage points. The MLP-only FLAP adaptation obtains the best perplexity and task mean among pruned 3B models at every budget, reaching 27.627 perplexity and 46.98% mean accuracy at 50%. Count discards more high-scoring connections than Wanda-sp at both scales, so that diagnostic does not alone explain the reversal in perplexity rankings. Counting is a viable but checkpoint-dependent selection heuristic; single-draw observations do not establish general superiority or statistical significance.
+When a fixed fraction of MLP neurons must be removed, does the frequency with which Wanda would prune their outgoing connections provide a useful selection rule? This study evaluates a Count rule against continuous Wanda-sp and row-normalized scores and reimplements FLAP's WIFV channel scoring with mean-output bias compensation for Qwen2.5. The experiment covers Qwen2.5-0.5B and Qwen2.5-3B, uniform 20%, 30%, and 50% MLP-width removal, and dense references: 26 conditions evaluated by WikiText-2 test perplexity and seven zero-shot tasks. All selectors use one fixed C4 calibration draw; attention remains dense and no fine-tuning is performed. At 50% removal, Count has 19.79% higher perplexity than Wanda-sp on 0.5B, but 3.98% lower perplexity on 3B. The corresponding task-mean differences are -0.17 and -0.09 percentage points. The MLP-only FLAP adaptation has the lowest perplexity among pruned 3B models at every budget, reaching 27.627 perplexity and 46.98% mean accuracy at 50%. Its task-mean leads remain below two approximate unpaired standard errors. Count discards more high-scoring connections than Wanda-sp at both scales, so that diagnostic does not alone explain the reversal in perplexity rankings. Counting is a viable but checkpoint-dependent selection heuristic; single-draw observations do not establish general superiority or statistical significance.
 
 ## 1. Introduction
 
@@ -108,9 +134,9 @@ pages.append(r'''## 2. Related work
 
 **Fluctuation and compensation.** FLAP scores structures by activation fluctuation, compensates for the removed mean contribution, and searches an adaptive allocation across layers and modules [2]. Here its WIFV score and bias compensation are reimplemented for Qwen2.5 MLPs, but allocation is deliberately fixed. This makes surviving MLP widths equal across methods. It does not reproduce FLAP's full adaptive pipeline or its published LLaMA tables. The official Qwen model cards identify the two base checkpoints used here [3], [4].
 
-**Coupled structures and recovery.** LLM-Pruner groups dependent structures and uses low-rank recovery after pruning [14]. Here the coupled gate/up/down channel is fixed in advance, and no learned recovery is applied. This keeps the controlled comparison focused on selection.
+**Coupled structures and recovery.** LLM-Pruner groups dependent structures and uses low-rank recovery after pruning [5]. Here the coupled gate/up/down channel is fixed in advance, and no learned recovery is applied. This keeps the controlled comparison focused on selection.
 
-**Evaluation.** C4 provides calibration inputs [5]; WikiText-2 provides a separate language-model test corpus [6]. The LM Evaluation Harness [7] evaluates seven complementary multiple-choice tasks [8]-[13]. Perplexity measures next-token likelihood, whereas task metrics measure decisions under specific prompts and answer normalization. A selector can rank differently under these two objectives. This study therefore reports both without treating one as an interchangeable proxy for the other.
+**Evaluation.** C4 provides calibration inputs [6]; WikiText-2 provides a separate language-model test corpus [7]. The LM Evaluation Harness [8] evaluates seven complementary multiple-choice tasks [9]-[14]. Perplexity measures next-token likelihood, whereas task metrics measure decisions under specific prompts and answer normalization. A selector can rank differently under these two objectives. This study therefore reports both without treating one as an interchangeable proxy for the other.
 
 ## 3. Methodology
 
@@ -165,6 +191,7 @@ Notebook cell D.2a implements this procedure. Before the six formal evaluations,
 | Main base models | LLaMA 7B, 13B, 30B, 65B | Qwen2.5-0.5B and 3B |
 | Allocation | Adaptive across layers and modules | Uniform per-layer MLP width; attention dense |
 | Scoring and correction | WIFV and bias compensation | Reimplemented WIFV and bias compensation |
+| Calibration | 1,024 samples by default; the corpus for the default main runs is not explicitly identified. | 128 × 2,048-token C4 windows, one fixed draw. |
 | Language-model evaluation | WikiText-2 validation | WikiText-2 raw test |
 
 The FLAP comparison changes both the scoring rule and compensation. It cannot attribute any quality gap to either component in isolation.
@@ -186,13 +213,13 @@ Calibration uses one saved draw from the recorded English C4 training shard: 128
 
 ### 4.2. Evaluation and metrics
 
-WikiText-2 raw test text [6] is tokenized with the corresponding pinned model tokenizer, without added special tokens, and divided into non-overlapping 2,048-token windows. The incomplete tail is dropped. All recorded non-FLAP evaluations contain 146 windows and 298,862 scored next-token positions; perplexity is the exponential of summed negative log-likelihood divided by this count. The FLAP driver uses the same evaluator, although its surviving printed output does not preserve the per-run token-count records. Lower perplexity is better.
+WikiText-2 raw test text [7] is tokenized with the corresponding pinned model tokenizer, without added special tokens, and divided into non-overlapping 2,048-token windows. The incomplete tail is dropped. All recorded non-FLAP evaluations contain 146 windows and 298,862 scored next-token positions; perplexity is the exponential of summed negative log-likelihood divided by this count. The FLAP driver uses the same evaluator, although its surviving printed output does not preserve the per-run token-count records. Lower perplexity is better.
 
-The seven full zero-shot tasks are BoolQ, PIQA, HellaSwag, WinoGrande, ARC-Easy, ARC-Challenge, and OpenBookQA [8]-[13]. The recorded harness version is 0.4.13, with batch size 2 and zero few-shot examples. BoolQ and WinoGrande use `acc`; the other tasks use `acc_norm`. The aggregate is an equally weighted mean of these seven metrics, expressed as a percentage. Appendix A gives every task score and Appendix B identifies evaluation splits and sizes. There is no generative sampling temperature or top-p setting: these are likelihood-based multiple-choice evaluations.
+The seven full zero-shot tasks are BoolQ, PIQA, HellaSwag, WinoGrande, ARC-Easy, ARC-Challenge, and OpenBookQA [9]-[14]. The recorded harness version is 0.4.13, with batch size 2 and zero few-shot examples. BoolQ and WinoGrande use `acc`; the other tasks use `acc_norm`. The aggregate is an equally weighted mean of these seven metrics, expressed as a percentage. Appendix A gives every task score and Appendix B identifies evaluation splits and sizes. There is no generative sampling temperature or top-p setting: these are likelihood-based multiple-choice evaluations.
 
 ### 4.3. Validation, compute, and uncertainty
 
-Formal runs use Kaggle Tesla T4 hardware, FP16 weights and forwards, and FP32 statistics. Recorded environment details cover the 20 non-FLAP conditions; the FLAP driver's settings match the intended precision and protocol, but its raw environment records are unavailable. Saved FP32 structural reports validate Count and Wanda-sp at 20% on 0.5B, including exact survivor preservation, width/parameter checks, and agreement between masked and physically pruned outputs within a 0.001 tolerance. Their scope is not extended to every condition.
+Each formal run uses one Tesla T4 GPU (16 GB) on Kaggle, with FP16 weights and forwards and FP32 statistics. Recorded environment details cover the 20 non-FLAP conditions; the FLAP driver's settings match the intended precision and protocol, but its raw environment records are unavailable. Saved FP32 structural reports validate Count and Wanda-sp at 20% on 0.5B, including exact survivor preservation, width/parameter checks, and agreement between masked and physically pruned outputs within a 0.001 tolerance. Their scope is not extended to every condition.
 
 One condition's recorded evaluation time ranges from 1,445.0 to 1,495.2 seconds on 0.5B and from 2,358.2 to 3,710.8 seconds on 3B. These are evaluation-stage elapsed times, not controlled inference-speed measurements. Each condition has one recorded evaluation and one calibration draw. Task standard errors describe finite benchmark samples; they do not estimate calibration-seed variability or establish a paired significance test between methods.
 ''')
@@ -220,23 +247,25 @@ Every pruned condition is worse than its dense reference on both aggregate metri
 
 On 0.5B, row normalization obtains the lowest perplexity at 30% and 50%, reaching 54.756 at 50%, compared with 56.401 for Wanda-sp and 67.561 for Count. The best task mean at 50% is instead FLAP's 41.02%, only 0.06 points above row normalization at displayed precision. These small accuracy gaps are descriptive rankings, not evidence of statistical superiority.
 
-On 3B, the FLAP adaptation has the lowest perplexity and highest task mean among all four pruned methods at every budget. At 30%, it reaches 15.199 perplexity and 55.98% mean accuracy, compared with Count's 16.524 and 54.91%. Its advantage may involve both fluctuation-based selection and compensation; this experiment does not separate them.
+On 3B, the FLAP adaptation has the lowest perplexity at every budget. Its observed task means also rank first, but every lead is below two approximate unpaired standard errors (Section 5.4). At 30%, it reaches 15.199 perplexity and 55.98% mean accuracy, compared with Count's 16.524 and 54.91%. Both selection and compensation may contribute; this experiment does not separate them.
 ''')
 pages.append(r'''### 5.3. The Count-versus-sum effect changes with checkpoint
 
-Figure 1 isolates the controlled Count/Wanda-sp comparison. The perplexity difference uses Wanda-sp as the denominator; task differences are in percentage points. Connecting three observed budgets is a visual guide and does not imply measurements at intermediate rates.
+Figure 1 compares Count with Wanda-sp, using Wanda-sp as the relative-perplexity denominator. Connecting observed budgets is a visual guide, not a measurement at intermediate rates.
 
-![Figure 1. Count minus Wanda-sp at matched widths. In the top row, negative values favor Count because lower perplexity is better. In the bottom row, positive values favor Count because higher task accuracy is better. Each marker represents one recorded condition, with no seed-variance error bars.](figures/count_vs_wanda_sp.png){width=6.15in}
+![Figure 1. Count minus Wanda-sp at matched widths. Negative PPL differences and positive task-mean differences favor Count. Bottom bars show ±1 approximate unpaired SE derived from per-task harness errors: benchmark-sample noise only, excluding calibration variation. PPL has no bars because per-window losses were not saved.](figures/count_vs_wanda_sp.png){width=6.15in}
 
-Count's relative perplexity disadvantage grows with removal on 0.5B, while its advantage grows on 3B. The task-mean differences remain below 0.7 percentage points in magnitude. At 30% on 0.5B the mean difference is -0.68 points, the largest of the six Count/Wanda-sp gaps; at 30% on 3B it is +0.09 points. These observations support a checkpoint-dependent ranking rather than a consistent benefit from binary voting.
+Count's relative perplexity disadvantage grows with removal on 0.5B, while its advantage grows on 3B. Task-mean differences remain below 0.7 percentage points: the largest magnitude is -0.68 points at 0.5B/30%, compared with +0.09 at 3B/30%. The ranking is checkpoint-dependent, with no consistent benefit from binary voting.
 
-The row-normalized comparator further limits the interpretation. On 0.5B it improves perplexity over Wanda-sp at the two larger budgets, yet Count remains worse than both continuous alternatives. Controlling row scale while retaining continuous magnitudes can therefore work well in conditions where thresholded votes do not. On 3B, Count has lower perplexity than both continuous methods at all budgets. With only these variants and one draw, neither row scaling nor binarization can be assigned sole responsibility.
+Row normalization improves 0.5B perplexity over Wanda-sp at the two larger budgets, while Count remains worse than both continuous alternatives. On 3B, Count has lower perplexity than both at every budget. With these variants and one draw, neither row scaling nor binarization can be assigned sole responsibility.
 
 ### 5.4. Individual tasks and uncertainty
 
-The complete task breakdown is retained in Appendix A, including unfavorable outcomes. On 0.5B, BoolQ stays close to 62.2% under most pruning conditions, whereas HellaSwag and ARC-Easy degrade markedly. At 50%, Count scores 31.72% on HellaSwag and 34.43% on ARC-Easy versus dense scores of 52.13% and 58.75%. Stability on one aggregate component therefore does not imply preserved general reasoning quality. BoolQ's near-constant result is also close to the recorded majority-label baseline, so it should not be read as strong robustness to pruning.
+Appendix A retains every task score. On 0.5B, BoolQ remains near the recorded majority-label baseline under most conditions, while HellaSwag and ARC-Easy degrade markedly. At 50%, Count scores 31.72% and 34.43% on the latter tasks versus dense scores of 52.13% and 58.75%. At 3B/20%, Count exceeds Wanda-sp on BoolQ but scores lower on HellaSwag and WinoGrande. The equal-weight mean balances these tradeoffs.
 
-On 3B at 20%, Count's BoolQ score exceeds Wanda-sp by 1.93 points, but its HellaSwag and WinoGrande scores are lower. The equal-weight task mean balances such tradeoffs without weighting by dataset size. Per-task standard errors are supplied for transparency; the FLAP approximations are calculated from rounded printed accuracies. Neither those errors nor a mean formed from them supports a claim about repeated-run or calibration-draw uncertainty. No formal paired significance claim is made.
+Across the 26 recorded conditions, the seven-task mean has a supplied standard error of 0.46-0.49 percentage points. Using $SE_{A-B}=\sqrt{SE_A^2+SE_B^2}$ gives an approximate unpaired difference SE of 0.65-0.69 points for the 36 within-model, within-budget pruned-method comparisons. None reaches 2 SE. The largest gap is FLAP minus row normalization at 3B/20%: 1.33 points ($z=1.95$). The largest Count/Wanda-sp gap is 1.02 SE (rounded).
+
+These errors describe benchmark-sample noise, not calibration-draw variability; FLAP errors use rounded accuracies. Shared examples make comparisons paired. The unpaired approximation is conservative when paired errors have nonnegative covariance, but covariance and per-example predictions are unavailable. It is a descriptive scale, not a paired significance test or evidence of equivalence.
 ''')
 pages.append(r'''### 5.5. What the discarded connections reveal
 
@@ -267,7 +296,7 @@ Count defines a valid structured rule at the same widths and surviving-weight tr
 
 The diagnostics expose a possible failure mode: many weak outgoing connections can outvote a few high-scoring ones. Yet this also occurs on 3B, where Count has lower perplexity. High-score loss is therefore an incomplete explanation. Channel correlations, layer sensitivity, and the mismatch between local scores and end-to-end likelihood remain plausible, untested mechanisms.
 
-The FLAP reimplementation adds a complementary result. At equal surviving MLP widths, its fluctuation score and compensation yield the strongest pruned 3B aggregates. At 0.5B the result is mixed, and row normalization has substantially better perplexity at the largest budget. Differences from the published FLAP setting include model family and scale, fixed MLP-only allocation, and the WikiText split. Direct numerical comparisons to the authors' LLaMA tables would confound these factors.
+The FLAP reimplementation adds a complementary result. At equal surviving MLP widths, it gives the lowest 3B perplexity at every budget. Its observed task-mean leads are all below two approximate unpaired standard errors and do not establish a reliable accuracy advantage. At 0.5B the result is mixed, and row normalization has substantially better perplexity at the largest budget. Differences from the published FLAP setting include model family and scale, fixed MLP-only allocation, and the WikiText split. Direct numerical comparisons to the authors' LLaMA tables would confound these factors.
 
 ### 6.2. Limitations and reproducibility boundaries
 
@@ -283,7 +312,7 @@ The most direct next step is to repeat the Count/Wanda-sp comparison over indepe
 
 ## 7. Conclusion
 
-This study translated Wanda's connection-level pruning decisions into whole-neuron votes and evaluated the resulting Count rule alongside two continuous alternatives and a Qwen2.5 reimplementation of FLAP scoring and compensation. At 50% MLP-width removal, Count's perplexity is 19.79% higher than Wanda-sp on 0.5B but 3.98% lower on 3B; its mean task accuracy is slightly lower on both. MLP-only FLAP leads the pruned 3B comparisons at all budgets. The findings support a bounded conclusion: counting is checkpoint-dependent, and local high-score preservation alone does not predict the final ranking. Repeated paired calibration draws are needed before generalizing that conclusion.
+This study translated Wanda's connection-level pruning decisions into whole-neuron votes and evaluated the resulting Count rule alongside two continuous alternatives and a Qwen2.5 reimplementation of FLAP scoring and compensation. At 50% MLP-width removal, Count's perplexity is 19.79% higher than Wanda-sp on 0.5B but 3.98% lower on 3B; its mean task accuracy is slightly lower on both. MLP-only FLAP has the lowest pruned 3B perplexity at all budgets; its observed task-mean leads remain below two approximate unpaired standard errors. The findings support a bounded conclusion: counting is checkpoint-dependent, and local high-score preservation alone does not predict the final ranking. Repeated paired calibration draws are needed before generalizing that conclusion.
 ''')
 # References are filled from a verified, numbered file maintained alongside this builder.
 refs=(OUT/'references.md').read_text() if (OUT/'references.md').exists() else '# References\n\nReferences pending verification.'
@@ -306,13 +335,13 @@ pages.append(r'''# Appendix B. Evaluation definitions and uncertainty
 
 | Task | Split | Examples | Primary metric | Reference |
 |---|---|---:|---|---|
-| BoolQ | validation | 3,270 | acc | [8] |
-| PIQA | validation | 1,838 | acc_norm | [9] |
-| HellaSwag | validation | 10,042 | acc_norm | [10] |
-| WinoGrande | validation | 1,267 | acc | [11] |
-| ARC-Easy | test | 2,376 | acc_norm | [12] |
-| ARC-Challenge | test | 1,172 | acc_norm | [12] |
-| OpenBookQA | test | 500 | acc_norm | [13] |
+| BoolQ | validation | 3,270 | acc | [9] |
+| PIQA | validation | 1,838 | acc_norm | [10] |
+| HellaSwag | validation | 10,042 | acc_norm | [11] |
+| WinoGrande | validation | 1,267 | acc | [12] |
+| ARC-Easy | test | 2,376 | acc_norm | [13] |
+| ARC-Challenge | test | 1,172 | acc_norm | [13] |
+| OpenBookQA | test | 500 | acc_norm | [14] |
 
 The harness predicts the highest-scoring answer choice using log likelihood. `acc_norm` applies the task implementation's answer-length normalization before selecting the answer. The project uses zero-shot prompts from the recorded harness configuration rather than custom prompt tuning. WinoGrande's task configuration defines its partial-context likelihood protocol. Appendix tables report the primary metric consistently instead of mixing accuracy and normalized accuracy across methods.
 
@@ -337,7 +366,7 @@ C4 uses `allenai/c4`, English shard `en/c4-train.00000-of-01024.json.gz`. WikiTe
 
 Recorded non-FLAP software is Python 3.13.16, PyTorch 2.11.0+cu130, Transformers 5.20.2, Datasets 4.8.5, Accelerate 1.15.0, and lm-eval 0.4.13. These historical records are separate from a later CPU verification environment. The six FLAP conditions do not retain independent environment JSONs. Exact run settings are in each run's `config.json`; model records contain architecture and parameter counts.
 
-**Table C2. Map from paper claims to repository evidence.** Repository: <https://github.com/ziadch4/coe749-wanda-guided-neuron-selection>.
+**Table C2. Map from paper claims to repository evidence.** Paper snapshot: tag `v1.0`, <https://github.com/ziadch4/coe749-wanda-guided-neuron-selection/tree/v1.0>.
 
 | Evidence or operation | Repository path |
 |---|---|
@@ -352,7 +381,7 @@ Recorded non-FLAP software is Python 3.13.16, PyTorch 2.11.0+cu130, Transformers
 | Original saved plans and calibration tensors | `artifacts/wgns_d1_20runs.zip` |
 | Paper source and data-derived figures | `paper/build_paper.py`; `paper/manuscript.md`; `paper/figures/` |
 
-To inspect the historical selections, extract the checkpoint archive and read its `wgns_out/runs/*/plan.pt` files in a compatible PyTorch environment. The archived plans store selected indices and layer statistics; their presence does not substitute for a fresh GPU replication. To repeat model evaluation, follow the repository README's Kaggle setup, restore the pinned revisions and saved calibration inputs, then run the main and FLAP notebook sections. The source notebooks preserve the executed implementation. The proposed resampling, independent-threshold, and progressive-calibration sections should be treated as future experiments.
+To inspect the historical selections, extract the checkpoint archive and read its `wgns_out/runs/*/plan.pt` files in a compatible PyTorch environment. The archived plans store selected indices and layer statistics; their presence does not substitute for a fresh GPU replication. To repeat model evaluation, follow `docs/REPRODUCIBILITY.md`, restore the pinned revisions and saved calibration inputs, then run the main and FLAP notebook sections. The source notebooks preserve the executed implementation. The proposed resampling, independent-threshold, and progressive-calibration sections should be treated as future experiments.
 ''')
 md=PB.join(pages).replace('\u2011','-').replace('\u2013','-').replace('\u2014','-')
 (OUT/'manuscript.md').write_text(md)
@@ -380,11 +409,6 @@ for old in list(doc.tables):
  old._tbl.addprevious(new._tbl)
  old._tbl.getparent().remove(old._tbl)
 
-for number,mp in enumerate(doc.element.body.xpath('.//m:oMathPara'),1):
- math=mp.find(qn('m:oMath'))
- if math is not None:
-  rr=OxmlElement('m:r');rp=OxmlElement('m:rPr');sty=OxmlElement('m:sty');sty.set(qn('m:val'),'p');rp.append(sty);rr.append(rp)
-  tt=OxmlElement('m:t');tt.text='    ('+str(number)+')';rr.append(tt);math.append(rr)
 # Convert page-break runs to break-before paragraphs to avoid blank overflow pages.
 pending=False
 for el in list(doc.element.body):
@@ -394,13 +418,20 @@ for el in list(doc.element.body):
   pp=el.get_or_add_pPr();br=OxmlElement('w:pageBreakBefore');pp.append(br);pending=False
 # Keep narrative paragraphs flowing and make wide numerical tables readable.
 
+image_index=0
 for p in doc.paragraphs:
  if p.style.name in ['Normal','Body Text','First Paragraph']:
   p.paragraph_format.widow_control=True
  if p._p.pPr is not None and p._p.pPr.numPr is not None:
   p._p.pPr.remove(p._p.pPr.numPr);p.style=doc.styles['List Bullet']
  if p._p.xpath('.//w:drawing'):
-  p.paragraph_format.space_before=Pt(5)
+  p.paragraph_format.space_before=Pt(10)
+  image_index+=1
+  if image_index==2:
+   spacer=p.insert_paragraph_before()
+   spacer.paragraph_format.space_before=Pt(0);spacer.paragraph_format.space_after=Pt(0)
+   spacer.paragraph_format.line_spacing=Pt(10);spacer.add_run().font.size=Pt(1)
+   spacer.paragraph_format.keep_with_next=True
 
  if p.text.startswith('Table ') or re.match(r'^Figure \d+\.',p.text) or p.style.name in ['Image Caption','Caption']:
   p.paragraph_format.space_after=Pt(4);p.paragraph_format.line_spacing=1
@@ -431,12 +462,41 @@ for t in doc.tables:
    for side in ['top','left','bottom','right']:
     el=OxmlElement('w:'+side);el.set(qn('w:w'),'55');el.set(qn('w:type'),'dxa');margins.append(el)
    tcPr.append(margins)
+# Borderless symmetric cells preserve display math and align every number at the right margin.
+for number,mp in enumerate(list(doc.element.body.xpath('.//m:oMathPara')),1):
+ original=mp.getparent()
+ t=doc.add_table(rows=1,cols=3);t.alignment=WD_TABLE_ALIGNMENT.CENTER;t.autofit=False
+ widths=[.5,5.9,.5]
+ for col,width in zip(t.columns,widths):col.width=Inches(width)
+ props=t._tbl.tblPr
+ borders=OxmlElement('w:tblBorders')
+ for edge in ['top','left','bottom','right','insideH','insideV']:
+  el=OxmlElement('w:'+edge);el.set(qn('w:val'),'nil');borders.append(el)
+ props.append(borders)
+ for c,width in zip(t.rows[0].cells,widths):
+  c.width=Inches(width);c.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
+  margins=OxmlElement('w:tcMar')
+  for edge in ['top','left','bottom','right']:
+   el=OxmlElement('w:'+edge);el.set(qn('w:w'),'0');el.set(qn('w:type'),'dxa');margins.append(el)
+  c._tc.get_or_add_tcPr().append(margins)
+  for pp in c.paragraphs:
+   pp.style=doc.styles['Normal'];pp.paragraph_format.space_before=Pt(2);pp.paragraph_format.space_after=Pt(4)
+   pp.paragraph_format.line_spacing=1
+ t.cell(0,1).paragraphs[0]._p.append(copy.deepcopy(mp))
+ pp=t.cell(0,2).paragraphs[0];pp.alignment=WD_ALIGN_PARAGRAPH.RIGHT
+ rr=pp.add_run('('+str(number)+')');rr.font.size=Pt(11)
+ avoid=OxmlElement('w:cantSplit');t.rows[0]._tr.get_or_add_trPr().append(avoid)
+ original.addprevious(t._tbl);original.getparent().remove(original)
 doc.core_properties.title='From Unstructured to Structured Pruning: Evaluating Wanda-Guided Neuron Selection in Language Models'
-doc.core_properties.author='Mohamad Ziad Chatila';doc.core_properties.subject='COE749 research manuscript draft';doc.core_properties.comments='AI-assisted working manuscript for author review; based on supplied experimental records.'
+doc.core_properties.author='Mohamad Ziad Chatila';doc.core_properties.subject='COE749 research manuscript draft';doc.core_properties.comments=''
+# Pandoc can add an empty comments part; remove its relationship so the final package is comment-free.
+for rel_id,rel in list(doc.part.rels.items()):
+ if 'comment' in rel.reltype.lower(): doc.part.drop_rel(rel_id)
+assert not doc.element.body.xpath('.//w:commentRangeStart | .//w:commentRangeEnd | .//w:commentReference')
 doc.save(OUT/'COE749_Final_Paper_Draft.docx')
 # Evidence export used to validate captions, table coverage and display arithmetic.
 assert len(D)==26 and all(D.groupby('model').size()==13)
-summary={'conditions':len(D),'conditions_per_model':D.groupby('model').size().to_dict(),'figures':['count_vs_wanda_sp','lost_high_scores'],'count_wanda_deltas':[]}
+summary={'uncertainty':{'source':'results/task_standard_errors.csv','rows':'seven_task_mean','assumption':'Unpaired difference SE = sqrt(SE_A^2 + SE_B^2); benchmark-sample noise only, not paired significance or calibration variability.','mean_standard_error_range_pp':mean_se_range,'unpaired_difference_standard_error_range_pp':diff_se_range,'pruned_pair_count':len(comparisons),'comparisons_at_or_above_two_se':sum(c['absolute_gap_over_se']>=2 for c in comparisons),'largest_absolute_gap':largest_comparison,'maximum_count_wanda_gap_over_se':max(c['absolute_gap_over_se'] for c in count_wanda_uncertainty),'count_wanda_comparisons':count_wanda_uncertainty,'all_pruned_comparisons':comparisons},'conditions':len(D),'conditions_per_model':D.groupby('model').size().to_dict(),'figures':['count_vs_wanda_sp','lost_high_scores'],'count_wanda_deltas':[]}
 for model in models:
  for rate in [.2,.3,.5]:
   c,w=row(model,'count',rate),row(model,'wanda_sp',rate)
