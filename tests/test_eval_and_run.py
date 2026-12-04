@@ -15,6 +15,15 @@ from wgns.eval_tasks import TASKS, extract_metrics, task_protocol
 from wgns.results import results_table
 
 
+def test_qwen3b_config_round_trip(tmp_path):
+    """Archived 3B configs must resolve without a notebook mutating MODELS."""
+    cfg = RunConfig(model_key="qwen3b", out_root=str(tmp_path))
+    path = cfg.save(tmp_path / "qwen3b.json")
+    restored = RunConfig.load(path)
+    assert restored.model_id == "Qwen/Qwen2.5-3B"
+    assert restored.run_name == cfg.run_name
+
+
 def _stream(n=300, seed=3):
     return torch.randint(0, 128, (n,), generator=torch.Generator().manual_seed(seed))
 
