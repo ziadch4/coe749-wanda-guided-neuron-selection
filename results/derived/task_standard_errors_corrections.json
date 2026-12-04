@@ -1,0 +1,31 @@
+{
+  "source": "results/task_standard_errors.csv",
+  "source_sha256": "9038269310d8c3c6fd11059ba13a46f450853073a1aba35dcb5c2603d961f090",
+  "output": "results/derived/task_standard_errors_corrected.csv",
+  "derivation": "Recompute within_2se_of_chance as abs(accuracy - chance_or_majority) <= 2*sqrt(accuracy*(1-accuracy)/(n-1)). All numerical fields and all other flags retained exactly as supplied.",
+  "changes": [
+    {
+      "model": "Qwen/Qwen2.5-0.5B",
+      "selector": "flap_wifv",
+      "r": "0.5",
+      "task": "arc_challenge",
+      "field": "within_2se_of_chance",
+      "original": "True",
+      "corrected": "False",
+      "absolute_distance": 0.02560000000000001,
+      "two_SE": 0.024382704458008605
+    },
+    {
+      "model": "Qwen/Qwen2.5-0.5B",
+      "selector": "rownorm",
+      "r": "0.5",
+      "task": "arc_challenge",
+      "field": "within_2se_of_chance",
+      "original": "True",
+      "corrected": "False",
+      "absolute_distance": 0.024744027303754274,
+      "two_SE": 0.024415679990814957
+    }
+  ],
+  "limits": "This descriptive flag uses the supplied nominal chance/majority value. It is not a paired significance test, proof of random guessing, or across-calibration uncertainty."
+}

@@ -1,0 +1,209 @@
+model,selector,r,task,n,accuracy,stderr,chance_or_majority,within_2se_of_chance,se_source
+Qwen/Qwen2.5-0.5B,dense,0.0,boolq,3270,0.6241590214067279,0.008471,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,dense,0.0,piqa,1838,0.6996735582154516,0.010695,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,dense,0.0,hellaswag,10042,0.521310495917148,0.004985,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,dense,0.0,winogrande,1267,0.56353591160221,0.013939,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,dense,0.0,arc_easy,2376,0.5875420875420876,0.010101,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,dense,0.0,arc_challenge,1172,0.3250853242320819,0.013688,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,dense,0.0,openbookqa,500,0.352,0.02138,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,dense,0.0,seven_task_mean,20465,0.5247580569879581,0.004848,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-0.5B,count,0.2,boolq,3270,0.6217125382262997,0.008482,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.2,piqa,1838,0.6686615886833515,0.010982,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.2,hellaswag,10042,0.43766182035451107,0.004951,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.2,winogrande,1267,0.5485398579321231,0.013986,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.2,arc_easy,2376,0.51010101010101,0.010258,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.2,arc_challenge,1172,0.2781569965870307,0.013094,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.2,openbookqa,500,0.31,0.020704,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.2,seven_task_mean,20465,0.4821191159834752,0.004777,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-0.5B,flap_wifv,0.2,boolq,3270,0.6217,0.008482,0.621713,True,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.2,piqa,1838,0.6649,0.011013,0.5,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.2,hellaswag,10042,0.4328,0.004945,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.2,winogrande,1267,0.5572,0.01396,0.5,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.2,arc_easy,2376,0.4924,0.010259,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.2,arc_challenge,1172,0.2799,0.01312,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.2,openbookqa,500,0.308,0.020667,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.2,seven_task_mean,20465,0.4796,0.004775,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-0.5B,rownorm,0.2,boolq,3270,0.6217125382262997,0.008482,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.2,piqa,1838,0.6632208922742111,0.011027,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.2,hellaswag,10042,0.43776140211113324,0.004951,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.2,winogrande,1267,0.5477505919494869,0.013988,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.2,arc_easy,2376,0.5134680134680135,0.010256,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.2,arc_challenge,1172,0.28754266211604096,0.013227,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.2,openbookqa,500,0.324,0.020951,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.2,seven_task_mean,20465,0.4850651571635979,0.004808,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-0.5B,wanda_sp,0.2,boolq,3270,0.6217125382262997,0.008482,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.2,piqa,1838,0.6724700761697497,0.01095,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.2,hellaswag,10042,0.4389563831905995,0.004952,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.2,winogrande,1267,0.5445935280189423,0.013996,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.2,arc_easy,2376,0.515993265993266,0.010255,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.2,arc_challenge,1172,0.2841296928327645,0.013179,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.2,openbookqa,500,0.312,0.020741,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.2,seven_task_mean,20465,0.4842650692045174,0.004784,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-0.5B,count,0.3,boolq,3270,0.6217125382262997,0.008482,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.3,piqa,1838,0.6376496191512514,0.011215,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.3,hellaswag,10042,0.39314877514439356,0.004875,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.3,winogrande,1267,0.5406471981057617,0.014006,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.3,arc_easy,2376,0.4385521885521885,0.010182,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.3,arc_challenge,1172,0.2508532423208191,0.012668,0.25,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.3,openbookqa,500,0.28,0.0201,0.25,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.3,seven_task_mean,20465,0.451794794500102,0.004707,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-0.5B,flap_wifv,0.3,boolq,3270,0.6214,0.008483,0.621713,True,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.3,piqa,1838,0.6409,0.011193,0.5,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.3,hellaswag,10042,0.3901,0.004868,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.3,winogrande,1267,0.5446,0.013996,0.5,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.3,arc_easy,2376,0.4465,0.010201,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.3,arc_challenge,1172,0.2526,0.012697,0.25,True,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.3,openbookqa,500,0.278,0.020056,0.25,True,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.3,seven_task_mean,20465,0.4534,0.004704,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-0.5B,rownorm,0.3,boolq,3270,0.6217125382262997,0.008482,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.3,piqa,1838,0.6430903155603918,0.011178,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.3,hellaswag,10042,0.39165504879506075,0.004871,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.3,winogrande,1267,0.5469613259668509,0.01399,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.3,arc_easy,2376,0.4524410774410774,0.010213,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.3,arc_challenge,1172,0.2525597269624573,0.012697,0.25,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.3,openbookqa,500,0.292,0.020354,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.3,seven_task_mean,20465,0.4572028618503054,0.00473,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-0.5B,wanda_sp,0.3,boolq,3270,0.6217125382262997,0.008482,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.3,piqa,1838,0.6365614798694232,0.011222,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.3,hellaswag,10042,0.3911571400119498,0.00487,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.3,winogrande,1267,0.5485398579321231,0.013986,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.3,arc_easy,2376,0.4524410774410774,0.010213,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.3,arc_challenge,1172,0.25597269624573377,0.012753,0.25,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.3,openbookqa,500,0.304,0.020592,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.3,seven_task_mean,20465,0.45862639853237247,0.004756,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-0.5B,count,0.5,boolq,3270,0.6220183486238532,0.008481,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.5,piqa,1838,0.5745375408052231,0.011535,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.5,hellaswag,10042,0.317167894841665,0.004644,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.5,winogrande,1267,0.5082872928176796,0.014051,0.5,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.5,arc_easy,2376,0.3442760942760943,0.009749,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.5,arc_challenge,1172,0.23208191126279865,0.012337,0.25,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.5,openbookqa,500,0.246,0.01928,0.25,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,count,0.5,seven_task_mean,20465,0.40633844037533057,0.004613,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-0.5B,flap_wifv,0.5,boolq,3270,0.6193,0.008492,0.621713,True,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.5,piqa,1838,0.5903,0.011474,0.5,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.5,hellaswag,10042,0.3199,0.004655,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.5,winogrande,1267,0.5146,0.014046,0.5,True,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.5,arc_easy,2376,0.367,0.00989,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.5,arc_challenge,1172,0.2244,0.012191,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.5,openbookqa,500,0.236,0.019009,0.25,True,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-0.5B,flap_wifv,0.5,seven_task_mean,20465,0.4102,0.004586,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-0.5B,rownorm,0.5,boolq,3270,0.6220183486238532,0.008481,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.5,piqa,1838,0.5865070729053319,0.01149,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.5,hellaswag,10042,0.32065325632344155,0.004658,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.5,winogrande,1267,0.5138121546961326,0.014047,0.5,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.5,arc_easy,2376,0.3489057239057239,0.00978,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.5,arc_challenge,1172,0.22525597269624573,0.012208,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.5,openbookqa,500,0.25,0.019384,0.25,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,rownorm,0.5,seven_task_mean,20465,0.40959321845010416,0.004615,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-0.5B,wanda_sp,0.5,boolq,3270,0.6217125382262997,0.008482,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.5,piqa,1838,0.5859630032644179,0.011492,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.5,hellaswag,10042,0.3202549292969528,0.004656,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.5,winogrande,1267,0.505130228887135,0.014052,0.5,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.5,arc_easy,2376,0.3531144781144781,0.009807,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.5,arc_challenge,1172,0.23037542662116042,0.012305,0.25,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.5,openbookqa,500,0.24,0.019119,0.25,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-0.5B,wanda_sp,0.5,seven_task_mean,20465,0.40807865777292057,0.004599,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,dense,0.0,boolq,3270,0.7724770642201835,0.007332,0.621713,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,dense,0.0,piqa,1838,0.7883569096844396,0.00953,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,dense,0.0,hellaswag,10042,0.7351125273849831,0.004404,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,dense,0.0,winogrande,1267,0.6858721389108129,0.013045,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,dense,0.0,arc_easy,2376,0.7323232323232324,0.009085,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,dense,0.0,arc_challenge,1172,0.47440273037542663,0.014592,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,dense,0.0,openbookqa,500,0.42,0.022095,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,dense,0.0,seven_task_mean,20465,0.6583635146998683,0.004776,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,count,0.2,boolq,3270,0.7400611620795107,0.007671,0.621713,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.2,piqa,1838,0.7589771490750816,0.009979,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.2,hellaswag,10042,0.643397729535949,0.00478,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.2,winogrande,1267,0.648776637726914,0.013416,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.2,arc_easy,2376,0.6132154882154882,0.009993,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.2,arc_challenge,1172,0.3822525597269625,0.0142,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.2,openbookqa,500,0.404,0.021967,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.2,seven_task_mean,20465,0.5986686751942722,0.004835,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,flap_wifv,0.2,boolq,3270,0.7535,0.007538,0.621713,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.2,piqa,1838,0.753,0.010062,0.5,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.2,hellaswag,10042,0.6448,0.004776,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.2,winogrande,1267,0.6717,0.013198,0.5,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.2,arc_easy,2376,0.6279,0.009918,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.2,arc_challenge,1172,0.3823,0.014201,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.2,openbookqa,500,0.394,0.021874,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.2,seven_task_mean,20465,0.6039,0.00481,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,rownorm,0.2,boolq,3270,0.7207951070336391,0.007846,0.621713,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.2,piqa,1838,0.749183895538629,0.010114,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.2,hellaswag,10042,0.6453893646683927,0.004774,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.2,winogrande,1267,0.6479873717442778,0.013423,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.2,arc_easy,2376,0.6005892255892256,0.01005,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.2,arc_challenge,1172,0.3720136518771331,0.014125,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.2,openbookqa,500,0.398,0.021912,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.2,seven_task_mean,20465,0.5905655166358995,0.004839,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,wanda_sp,0.2,boolq,3270,0.7207951070336391,0.007846,0.621713,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.2,piqa,1838,0.750272034820457,0.010099,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.2,hellaswag,10042,0.6482772356104362,0.004765,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.2,winogrande,1267,0.6503551696921863,0.013402,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.2,arc_easy,2376,0.6085858585858586,0.010015,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.2,arc_challenge,1172,0.3796928327645051,0.014182,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.2,openbookqa,500,0.406,0.021984,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.2,seven_task_mean,20465,0.5948540340724404,0.004846,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,count,0.3,boolq,3270,0.6480122324159021,0.008353,0.621713,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.3,piqa,1838,0.7121871599564744,0.010563,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.3,hellaswag,10042,0.5785700059749054,0.004928,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.3,winogrande,1267,0.6219415943172849,0.013628,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.3,arc_easy,2376,0.5677609427609428,0.010165,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.3,arc_challenge,1172,0.3250853242320819,0.013688,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.3,openbookqa,500,0.39,0.021835,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.3,seven_task_mean,20465,0.549079608522513,0.004863,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,flap_wifv,0.3,boolq,3270,0.6966,0.008041,0.621713,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.3,piqa,1838,0.7263,0.010403,0.5,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.3,hellaswag,10042,0.5762,0.004931,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.3,winogrande,1267,0.633,0.013546,0.5,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.3,arc_easy,2376,0.5762,0.01014,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.3,arc_challenge,1172,0.3345,0.013788,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.3,openbookqa,500,0.376,0.021684,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.3,seven_task_mean,20465,0.5598,0.004831,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,rownorm,0.3,boolq,3270,0.6535168195718655,0.008323,0.621713,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.3,piqa,1838,0.7176278563656148,0.010503,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.3,hellaswag,10042,0.579964150567616,0.004926,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.3,winogrande,1267,0.6140489344909235,0.013682,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.3,arc_easy,2376,0.5580808080808081,0.01019,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.3,arc_challenge,1172,0.3250853242320819,0.013688,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.3,openbookqa,500,0.384,0.021772,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.3,seven_task_mean,20465,0.5474748419012728,0.004858,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,wanda_sp,0.3,boolq,3270,0.6529051987767585,0.008326,0.621713,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.3,piqa,1838,0.7181719260065288,0.010497,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.3,hellaswag,10042,0.5801633140808604,0.004925,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.3,winogrande,1267,0.6156274664561957,0.013672,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.3,arc_easy,2376,0.5593434343434344,0.010187,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.3,arc_challenge,1172,0.3267918088737201,0.013707,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.3,openbookqa,500,0.384,0.021772,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.3,seven_task_mean,20465,0.5481433069339283,0.004858,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,count,0.5,boolq,3270,0.6217125382262997,0.008482,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.5,piqa,1838,0.6621327529923831,0.011035,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.5,hellaswag,10042,0.4435371439952201,0.004958,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.5,winogrande,1267,0.5564325177584846,0.013963,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.5,arc_easy,2376,0.4006734006734007,0.010055,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.5,arc_challenge,1172,0.2619453924914676,0.012849,0.25,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.5,openbookqa,500,0.306,0.02063,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,count,0.5,seven_task_mean,20465,0.46463339230532225,0.004749,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,flap_wifv,0.5,boolq,3270,0.6217,0.008482,0.621713,True,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.5,piqa,1838,0.6687,0.010982,0.5,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.5,hellaswag,10042,0.4422,0.004956,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.5,winogrande,1267,0.5643,0.013936,0.5,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.5,arc_easy,2376,0.4263,0.010148,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.5,arc_challenge,1172,0.2696,0.012968,0.25,True,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.5,openbookqa,500,0.296,0.020435,0.25,False,flap: sqrt(p(1-p)/(n-1)) from printed accuracy
+Qwen/Qwen2.5-3B,flap_wifv,0.5,seven_task_mean,20465,0.4698,0.004738,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,rownorm,0.5,boolq,3270,0.6217125382262997,0.008482,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.5,piqa,1838,0.661588683351469,0.01104,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.5,hellaswag,10042,0.44363672575184226,0.004958,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.5,winogrande,1267,0.5595895816890292,0.013952,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.5,arc_easy,2376,0.4057239057239057,0.010076,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.5,arc_challenge,1172,0.26621160409556316,0.012916,0.25,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.5,openbookqa,500,0.322,0.020917,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,rownorm,0.5,seven_task_mean,20465,0.4686375769768727,0.004779,,,"sqrt(sum se_t^2)/7, tasks independent"
+Qwen/Qwen2.5-3B,wanda_sp,0.5,boolq,3270,0.6226299694189602,0.008478,0.621713,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.5,piqa,1838,0.6566920565832427,0.011078,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.5,hellaswag,10042,0.43975303724357695,0.004953,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.5,winogrande,1267,0.5556432517758485,0.013965,0.5,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.5,arc_easy,2376,0.40824915824915825,0.010086,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.5,arc_challenge,1172,0.2696245733788396,0.012968,0.25,True,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.5,openbookqa,500,0.306,0.02063,0.25,False,lm-eval harness stderr (identical formula)
+Qwen/Qwen2.5-3B,wanda_sp,0.5,seven_task_mean,20465,0.4655131495213752,0.004759,,,"sqrt(sum se_t^2)/7, tasks independent"
