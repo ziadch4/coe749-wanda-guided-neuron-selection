@@ -1,0 +1,9 @@
+# Versions recorded for the 20 non-FLAP runs (Kaggle, Python 3.13.16).
+# The runs used the CUDA 13.0 build of PyTorch (2.11.0+cu130); install the
+# build that matches your platform from the PyTorch index.
+torch==2.11.0
+transformers==5.20.2
+datasets==4.8.5
+accelerate==1.15.0
+lm-eval==0.4.13
+pytest
