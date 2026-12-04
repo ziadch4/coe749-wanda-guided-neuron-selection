@@ -21,6 +21,7 @@ from pathlib import Path
 # Model ids used in the study. Pin `revision` to a commit hash once you have one.
 MODELS = {
     "qwen": "Qwen/Qwen2.5-0.5B",
+    "qwen3b": "Qwen/Qwen2.5-3B",
     "llama": "meta-llama/Llama-3.2-1B",
     "tinyllama": "TinyLlama/TinyLlama_v1.1",  # fallback if Llama access fails
 }
