@@ -1,0 +1,35 @@
+{
+  "selector": "count",
+  "r": 0.2,
+  "q": 0.2,
+  "tol": 0.001,
+  "r0": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "argmax_agree": 1.0,
+    "tol": 0.0,
+    "passed": true
+  },
+  "zeroed_ref": {
+    "max_abs_diff": 0.00011682510375976562,
+    "mean_abs_diff": 3.64192987944989e-06,
+    "argmax_agree": 1.0,
+    "tol": 0.001,
+    "passed": true
+  },
+  "survivors_exact": true,
+  "width_before": 4864,
+  "width_after": 3892,
+  "config_width_updated": true,
+  "mlp_param_loss": 62705664,
+  "mlp_param_loss_expected": 62705664,
+  "reload": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "argmax_agree": 1.0,
+    "tol": 0.0,
+    "passed": true
+  },
+  "all_passed": true,
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987"
+}
