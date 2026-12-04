@@ -1,0 +1,15 @@
+{
+ "model_id": "Qwen/Qwen2.5-0.5B",
+ "revision_requested": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+ "commit_hash": null,
+ "tokenizer": "Qwen/Qwen2.5-0.5B",
+ "tokenizer_class": "Qwen2Tokenizer",
+ "vocab_size": 151665,
+ "n_layers": 24,
+ "hidden_size": 896,
+ "intermediate_size": 4864,
+ "mlp_bias": false,
+ "total_params": 494032768,
+ "mlp_params": 313786368,
+ "dtype": "torch.float16"
+}
