@@ -1,0 +1,49 @@
+{
+  "conditions": 26,
+  "conditions_per_model": {
+    "Qwen/Qwen2.5-0.5B": 13,
+    "Qwen/Qwen2.5-3B": 13
+  },
+  "figures": [
+    "count_vs_wanda_sp",
+    "lost_high_scores"
+  ],
+  "count_wanda_deltas": [
+    {
+      "model": "Qwen/Qwen2.5-0.5B",
+      "r": 0.2,
+      "ppl_relative_percent": 3.1662326235913696,
+      "accuracy_pp": -0.21459532210422183
+    },
+    {
+      "model": "Qwen/Qwen2.5-0.5B",
+      "r": 0.3,
+      "ppl_relative_percent": 4.141395379389823,
+      "accuracy_pp": -0.68316040322704
+    },
+    {
+      "model": "Qwen/Qwen2.5-0.5B",
+      "r": 0.5,
+      "ppl_relative_percent": 19.78620938787694,
+      "accuracy_pp": -0.17402173975900048
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B",
+      "r": 0.2,
+      "ppl_relative_percent": -1.8286579959578164,
+      "accuracy_pp": 0.381464112183183
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B",
+      "r": 0.3,
+      "ppl_relative_percent": -2.5753829761575253,
+      "accuracy_pp": 0.09363015885847092
+    },
+    {
+      "model": "Qwen/Qwen2.5-3B",
+      "r": 0.5,
+      "ppl_relative_percent": -3.97969878807678,
+      "accuracy_pp": -0.08797572160529898
+    }
+  ]
+}
