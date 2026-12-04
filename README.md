@@ -89,7 +89,7 @@ python -m pip install -r requirements.txt
 python -m pytest tests -q
 ```
 
-For runtime setup and step-by-step Kaggle reproduction, see [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md). The archived validation reports that the 28-test suite and original FLAP tiny-model CPU checks passed on Python 3.12.16, torch 2.11.0+cpu, and Transformers 5.20.2. This validation is distinct from the recorded experiments.
+For runtime setup and step-by-step Kaggle reproduction, see [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md). On December 4, 2026, at commit `0b96ee0`, all 28 tests and the original FLAP tiny-model check (`flap-runs.ipynb` D.2b) passed on CPU with Python 3.13.18, torch 2.11.0+cu130 and Transformers 5.20.2, and `tools/verify_artifacts.py --checkpoint artifacts/wgns_d1_20runs.zip` passed all 11,218 checks. These checks exercise the implementation on tiny models and the saved artifacts; they are not a rerun of the recorded experiments.
 
 The 20 non-FLAP experiments recorded Python 3.13.16, torch 2.11.0+cu130, Transformers 5.20.2, Datasets 4.8.5, Accelerate 1.15.0, and lm-eval 0.4.13 on one Tesla T4. The recorded **evaluation-stage** time per condition is 1445.0-1495.2 seconds for 0.5B and 2358.2-3710.8 seconds for 3B. These times exclude loading/pruning and do not establish inference speedup or peak-memory savings.
 
