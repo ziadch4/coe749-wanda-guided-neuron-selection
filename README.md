@@ -6,18 +6,6 @@ Code, source notebooks with retained outputs, and supplied experimental results 
 
 The study removes whole MLP neurons from the Qwen2.5-0.5B and Qwen2.5-3B base checkpoints. It compares Count, Wanda-sp, row-normalized Wanda, and a uniform MLP-only FLAP adaptation with mean-output bias compensation. Attention remains dense and no fine-tuning is performed. Each model has one dense reference and four methods at 20%, 30%, and 50% MLP-width removal: **26 conditions** evaluated using WikiText-2 test perplexity and seven zero-shot tasks.
 
-## Paper and evidence
-
-- [Editable paper draft at v1.0](https://github.com/ziadch4/coe749-wanda-guided-neuron-selection/blob/v1.0/paper/COE749_Final_Paper_Draft.docx)
-- [Matching PDF at v1.0](https://github.com/ziadch4/coe749-wanda-guided-neuron-selection/blob/v1.0/paper/COE749_Final_Paper_Draft.pdf)
-- [Readable manuscript](https://github.com/ziadch4/coe749-wanda-guided-neuron-selection/blob/v1.0/paper/manuscript.md) and [references](https://github.com/ziadch4/coe749-wanda-guided-neuron-selection/blob/v1.0/paper/references.md) at v1.0
-- [26-condition results](results/COE749_results_26_runs.csv)
-- [Current reproduction instructions](docs/REPRODUCIBILITY.md) and [original source hashes](artifacts/source_manifest.json)
-
-Appendix C cites the preserved [v1.0 paper snapshot](https://github.com/ziadch4/coe749-wanda-guided-neuron-selection/tree/v1.0), commit `9b141826ecbac0c2ce9c15dc7922a3c47908f277`. The paper, manuscript, figures, and build script remain at that tag. The default branch provides the current reproduction instructions and tools; the tag and historical measurements are unchanged.
-
-All experimental measurements were supplied by the author. The paper, figures, summaries, and verification tools are derived work. No additional experimental scores were generated for this repository update. All original CSVs and executed notebooks are preserved unchanged; two incorrect descriptive Boolean flags are corrected only in a [separate derived CSV](results/derived/task_standard_errors_corrected.csv), with an [exact correction record](results/derived/task_standard_errors_corrections.json).
-
 ## Main findings
 
 Count lowers 3B perplexity relative to Wanda-sp by 1.83%, 2.58%, and 3.98% at 20%, 30%, and 50% removal, respectively. Its task-mean advantage is present at 20% and 30% and reverses at 50%. On 0.5B, Count has worse perplexity and task mean than Wanda-sp at all three budgets. These results do not support a general superiority claim for Count.
