@@ -1,6 +1,6 @@
 # Reproducing and verifying the study
 
-The paper's historical snapshot is [tag v1.0](https://github.com/ziadch4/coe749-wanda-guided-neuron-selection/tree/v1.0). Its archived paper and figure-generation sources remain at that tag. This guide and `tools/run_reproduction.py` provide a corrected fresh-run route while preserving the supplied notebooks and experimental measurements.
+The final paper is [paper/COE749_IEEE_IMRaD_Paper.pdf](../paper/COE749_IEEE_IMRaD_Paper.pdf). This guide and `tools/run_reproduction.py` provide a corrected fresh-run route while preserving the supplied notebooks and experimental measurements.
 
 ## 1. Inspect the published evidence
 
@@ -116,5 +116,3 @@ The removal ratio describes each layer's MLP width, not the whole-model paramete
 - The original six FLAP conditions are documented by printed notebook metrics. New runs do not recover their missing precision or become historical measurements. Preserve all new raw outputs and environment records.
 - Pruned model checkpoints and per-example task predictions are not included. The helper follows the original evaluator's `log_samples=False` behavior. E.1–E.3 resampling, independent-threshold and progressive-calibration experiments were not executed for the paper.
 - Offline consistency checks and CPU tests are not fresh GPU replication. Evaluation-stage duration is not a controlled inference-speed or peak-memory benchmark.
-
-For the paper sources and figures, use `paper/` at the linked `v1.0` snapshot. Its build script requires pandas, matplotlib, python-docx and Pandoc; PDF export additionally requires a compatible Word/PDF renderer such as LibreOffice.

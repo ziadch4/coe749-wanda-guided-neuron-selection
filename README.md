@@ -6,6 +6,10 @@ Code, source notebooks with retained outputs, and supplied experimental results 
 
 The study removes whole MLP neurons from the Qwen2.5-0.5B and Qwen2.5-3B base checkpoints. It compares Count, Wanda-sp, row-normalized Wanda, and a uniform MLP-only FLAP adaptation with mean-output bias compensation. Attention remains dense and no fine-tuning is performed. Each model has one dense reference and four methods at 20%, 30%, and 50% MLP-width removal: **26 conditions** evaluated using WikiText-2 test perplexity and seven zero-shot tasks.
 
+## Paper
+
+- [Final paper (PDF)](paper/COE749_IEEE_IMRaD_Paper.pdf)
+
 ## Main findings
 
 Count lowers 3B perplexity relative to Wanda-sp by 1.83%, 2.58%, and 3.98% at 20%, 30%, and 50% removal, respectively. Its task-mean advantage is present at 20% and 30% and reverses at 50%. On 0.5B, Count has worse perplexity and task mean than Wanda-sp at all three budgets. These results do not support a general superiority claim for Count.
@@ -36,7 +40,7 @@ All methods use uniform per-layer budgets with `floor(r * original_width)` remov
 | `results/derived/` | Boolean-only corrected uncertainty table and correction metadata |
 | `artifacts/wgns_d1_20runs.zip` | Original earlier-supplied checkpoint archive with plans, calibration tensors, activation norms, and non-FLAP records |
 | `artifacts/source_manifest.json` | Original SHA-256 and size of all 258 supplied repository files, source ZIP checksum, and documented intentional edits |
-| `paper/` at `v1.0` | Archived Word/PDF draft, manuscript, references, figures, derived numbers, and build script |
+| `paper/` | Final paper (PDF) |
 | `docs/REPRODUCIBILITY.md` | Evidence inspection, complete fresh reruns, and remaining reproduction limits |
 | `tools/verify_artifacts.py` | Offline data/provenance checks, with optional PyTorch plan validation |
 | `tools/restore_checkpoint.py` | Checksum-verified archive restoration into a new output folder, omitting transient locks |
@@ -82,5 +86,3 @@ For runtime setup and step-by-step Kaggle reproduction, see [REPRODUCIBILITY.md]
 The 20 non-FLAP experiments recorded Python 3.13.16, torch 2.11.0+cu130, Transformers 5.20.2, Datasets 4.8.5, Accelerate 1.15.0, and lm-eval 0.4.13 on one Tesla T4. The recorded **evaluation-stage** time per condition is 1445.0-1495.2 seconds for 0.5B and 2358.2-3710.8 seconds for 3B. These times exclude loading/pruning and do not establish inference speedup or peak-memory savings.
 
 The seven task datasets are identified in saved harness configurations but are not individually pinned to immutable dataset commits. `requirements.txt` records the principal experiment libraries, not a complete environment lock. These materials support checking the supplied evidence and rerunning its protocol; identical results across changed environments are not guaranteed.
-
-To rebuild the paper, use a separate checkout of `v1.0`, where [paper/build_paper.py](https://github.com/ziadch4/coe749-wanda-guided-neuron-selection/blob/v1.0/paper/build_paper.py) and the paper sources are preserved. The script requires pandas, matplotlib, python-docx, and Pandoc. From that checkout, `python paper/build_paper.py` regenerates the Word manuscript, Markdown, figures, and derived numbers; export the generated Word file through LibreOffice for PDF output.
