@@ -8,7 +8,7 @@ The study removes whole MLP neurons from the Qwen2.5-0.5B and Qwen2.5-3B base ch
 
 ## Paper
 
-- [Final paper (PDF)](paper/COE749_IEEE_IMRaD_Paper.pdf)
+- [Final paper (PDF)](paper/Mohamad%20Ziad%20Chatila%20Advanced%20LLM%20Paper.pdf)
 
 ## Main findings
 
