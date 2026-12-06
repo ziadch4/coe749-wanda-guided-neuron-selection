@@ -1,6 +1,6 @@
 # Reproducing and verifying the study
 
-The final paper is [paper/COE749_IEEE_IMRaD_Paper.pdf](../paper/COE749_IEEE_IMRaD_Paper.pdf). This guide and `tools/run_reproduction.py` provide a corrected fresh-run route while preserving the supplied notebooks and experimental measurements.
+The final paper is [paper/Mohamad Ziad Chatila Advanced LLM Paper.pdf](../paper/Mohamad%20Ziad%20Chatila%20Advanced%20LLM%20Paper.pdf). This guide and `tools/run_reproduction.py` provide a corrected fresh-run route while preserving the supplied notebooks and experimental measurements.
 
 ## 1. Inspect the published evidence
 
